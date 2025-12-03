@@ -774,6 +774,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "pytumblr" },
     { name = "requests" },
+    { name = "requests-oauthlib" },
 ]
 
 [package.dev-dependencies]
@@ -786,6 +787,7 @@ ipykernel = [
 requires-dist = [
     { name = "pytumblr", specifier = ">=0.1.2" },
     { name = "requests", specifier = ">=2.32.5" },
+    { name = "requests-oauthlib", specifier = ">=2.0.0" },
 ]
 
 [package.metadata.requires-dev]

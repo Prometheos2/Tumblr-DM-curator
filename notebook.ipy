@@ -30,3 +30,35 @@ client = pytumblr.TumblrRestClient(
 
 # Make the request
 client.following()
+
+# %%
+# Obtain the authorization (prompt)
+
+from requests_oauthlib import OAuth2Session
+
+oauth = OAuth2Session(os.getenv("CONSUMER_KEY"))
+
+authorization_url, state = oauth.authorization_url(
+    "https://www.tumblr.com/oauth2/authorize",
+)
+
+print(f"Please go to {authorization_url} and authorize access.")
+
+authorization_response = input(
+    "Enter the full callback URL (in VSC, the input field is on top of the title bar)",
+)
+# %%
+# Exchange authorization URL for the token
+
+# OAuth2Session#fetch_token isn't available since the token
+# endpoint isn't available in HTTPS
+
+token = oauth.fetch_token(
+    "https://api.tumblr.com/v2/oauth2/token",
+    authorization_response=authorization_response,
+    # Google specific extra parameter used for client
+    # authentication
+    # client_secret=client_secret,
+)
+
+# r.text

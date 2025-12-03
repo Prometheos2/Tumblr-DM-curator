@@ -6,5 +6,6 @@ select = ["ALL"]
     "B018", # "Useless expressions" on implicit prints
     "D100", # Missing docstring in public module
     "E402", # Module level import not at top of file
-    "T203", # PPrint found
+    "T201", # print found
+    "T203", # pprint found
 ]
