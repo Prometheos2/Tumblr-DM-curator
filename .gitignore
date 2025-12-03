@@ -11,3 +11,4 @@ wheels/
 
 # Private data (e.g. requests containing tokens)
 _data/
+.env

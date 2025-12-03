@@ -1,0 +1,16 @@
+[project]
+name = "tumblr-dm-manager"
+version = "0.1.0"
+description = "Application to list and delete Tumblr direct messages in bulk."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pytumblr>=0.1.2",
+    "requests>=2.32.5",
+]
+
+[dependency-groups]
+ipykernel = [
+    "ipykernel>=7.1.0",
+    "dotenv>=0.9.9",
+]

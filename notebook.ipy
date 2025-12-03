@@ -1,0 +1,32 @@
+#  pyright: reportUnusedExpression=false
+# don't report implicit prints
+# %%
+# ENV values
+# Token is theoritically available to get through the API
+
+import os
+
+import dotenv
+
+dotenv.load_dotenv(".env")
+
+if not (token := os.getenv("OAUTH_TOKEN")):
+    msg = "Failed to get the OAUTH token"
+    raise OSError(msg)
+
+token
+
+# %%
+# Example from https://api.tumblr.com/console/calls/user/following (OAUTH 1.0a)
+
+import pytumblr
+
+client = pytumblr.TumblrRestClient(
+    os.getenv("CONSUMER_KEY"),
+    os.getenv("CONSUMER_SECRET") or "",
+    os.getenv("TOKEN") or "",
+    os.getenv("TOKEN_SECRET") or "",
+)
+
+# Make the request
+client.following()
